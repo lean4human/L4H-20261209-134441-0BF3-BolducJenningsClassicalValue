@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-134441-0BF3-BolducJenningsClassicalValue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(n,m\\in\\mathbb N\\) with \\(2\\le m<n\\), and let \\(p\\in\\mathbb R\\) with \\(0<p<2/(m+2)\\). Alice and Bob receive vertices \\(x,y\\) of \\(K_n\\), respectively, and each outputs one of \\(m\\) colors using only their own input and allowed randomness. The referee samples each ordered pair \\((x,x)\\) with probability \\(p/n\\) and each ordered pair \\((x,y)\\) with \\(x\\ne y\\) with probability \\((1-p)/(n(n-1))\\). The players win exactly when their outputs are equal if and only if their inputs are equal.\n\nSet\n\\[\nt=\\frac{p(n-1)}{1-p},\\qquad \\lambda=1+t,\\qquad\nd=m-2,\\qquad s_*=\\min\\{n,d\\lceil t/2\\rceil\\}.\n\\]\nFor \\(k>0\\) and \\(u\\ge0\\) integral, write \\(q=\\lfloor u/k\\rfloor\\) and \\(r=u\\bmod k\\), and set \\(B_k(u)=kq^2+(2q+1)r\\). Set \\(B_0(0)=0\\), which covers the case \\(m=2\\) since \\(s_*=0\\) then.\n\nIs the greatest winning probability over all classical strategies equal to\n\\[\n1-p+\\frac{1-p}{n(n-1)}\n\\max\\!\\left\\{\\lambda n-B_m(n),\\ \\lambda s_*-B_d(s_*)\\right\\}.\n\\]",
+          "title": "The classical value of complete-graph coloring at low diagonal weight (Bolduc–Jennings, §5.1)",
+          "value": "The two explicit scores replace the finite search in §3.4 and give a sharp classical benchmark for comparison with quantum strategies."
+        },
+        "zh": {
+          "statement": "设 \\(n,m\\in\\mathbb N\\)，\\(2\\le m<n\\)，且实数 \\(p\\) 满足 \\(0<p<2/(m+2)\\)。Alice 和 Bob 分别收到完全图 \\(K_n\\) 的顶点 \\(x,y\\)，各自依据自己的输入和可用的随机性，从 \\(m\\) 种颜色中选出一种作为输出。裁判抽取每个有序输入对 \\((x,x)\\) 的概率为 \\(p/n\\)，抽取每个满足 \\(x\\ne y\\) 的有序输入对 \\((x,y)\\) 的概率为 \\((1-p)/(n(n-1))\\)。两人获胜当且仅当「输出相同」与「输入相同」等价。\n\n令\n\\[\nt=\\frac{p(n-1)}{1-p},\\qquad \\lambda=1+t,\\qquad\nd=m-2,\\qquad s_*=\\min\\{n,d\\lceil t/2\\rceil\\}.\n\\]\n对正整数 \\(k\\) 和非负整数 \\(u\\)，记 \\(q=\\lfloor u/k\\rfloor\\)、\\(r=u\\bmod k\\)，令 \\(B_k(u)=kq^2+(2q+1)r\\)。约定 \\(B_0(0)=0\\)，适用于 \\(m=2\\) 时 \\(s_*=0\\) 的情形。\n\n在全部经典策略中，最大获胜概率是否等于\n\\[\n1-p+\\frac{1-p}{n(n-1)}\n\\max\\!\\left\\{\\lambda n-B_m(n),\\ \\lambda s_*-B_d(s_*)\\right\\}.\n\\]",
+          "title": "低对角权重下完全图着色博弈的经典值（Bolduc–Jennings，第 5.1 节）",
+          "value": "两个显式分数取代了第 3.4 节的有限搜索，并给出与量子策略比较时所需的精确经典基准。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Will Bolduc",
+          "Michael Jennings"
+        ],
+        "locator": "arXiv:2611.19002v1, §5.1, first sentence, classical closed-form clause (printed p. 28).",
+        "path": "README.md",
+        "prior_credit": "Bolduc and Jennings compute the classical synchronous value in Theorem 3.2.2, establish its classical optimality for the high-diagonal range in Theorem 3.3.3, and give a finite search for smaller weights in §3.4. The TrureTuring contributors supply the closed form and its attainment proof in BolducJenningsClassicalValue.result.",
+        "revision": "fbf0b315335aa129457f9af6ef1d71184667483e",
+        "sha256": "d10ebf6ea7570dcb52c81d5a7d47c7d672cb315ec18034d688a3bbad47632278"
+      },
+      "state": "preparing",
+      "target_digest": "e02afa3c708b524df02639d7dac24acb144cb38bc47f0a36cce7c2e85ef311ea"
+    }
+  }
 }
