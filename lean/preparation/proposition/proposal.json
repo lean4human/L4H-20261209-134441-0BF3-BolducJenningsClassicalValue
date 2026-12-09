@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(n,m\\in\\mathbb N\\) with \\(2\\le m<n\\), and let \\(p\\in\\mathbb R\\) with \\(0<p<2/(m+2)\\).",
+      "id": "parameter-range",
+      "lean_fragment": "∀ (n m : ℕ) (p : ℝ), 2 ≤ m → m < n → 0 < p → p < (2 : ℝ) / ((m : ℝ) + 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The referee samples each ordered pair \\((x,x)\\) with probability \\(p/n\\) and each ordered pair \\((x,y)\\) with \\(x\\ne y\\) with probability \\((1-p)/(n(n-1))\\).",
+      "id": "ordered-input-law",
+      "lean_fragment": "if xy.1 = xy.2 then p / (n : ℝ) else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each deterministic strategy is a pair of arbitrary local response tables \\(A,C:[n]\\to[m]\\), where \\([k]=\\{0,\\ldots,k-1\\}\\).",
+      "id": "local-response-tables",
+      "lean_fragment": "abbrev BolducJenningsColoring.Strategy (n m : ℕ) := (Fin n → Fin m) × (Fin n → Fin m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The players win exactly when their outputs are equal if and only if their inputs are equal.",
+      "id": "winning-event",
+      "lean_fragment": "∑ xy : Fin n × Fin n,\n    if (xy.1 = xy.2 ↔ σ.1 xy.1 = σ.2 xy.2) then\n      BolducJenningsColoring.inputWeight p xy\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Shared and private randomness is independent of the referee's draw. A randomized classical strategy is therefore any probability distribution over pairs \\((A,C)\\), with winning probability given by the corresponding average.",
+      "id": "classical-mixtures",
+      "lean_fragment": "(w : Convexity.StdSimplex ℝ (BolducJenningsColoring.Strategy n m)) : ℝ :=\n  ∑ σ, w.weights σ * BolducJenningsColoring.detWin p σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(k>0\\) and \\(u\\ge0\\) integral, write \\(q=\\lfloor u/k\\rfloor\\) and \\(r=u\\bmod k\\), and set \\(B_k(u)=kq^2+(2q+1)r\\). Set \\(B_0(0)=0\\), which covers the case \\(m=2\\) since \\(s_*=0\\) then.",
+      "id": "balanced-square-term",
+      "lean_fragment": "def BolducJenningsColoring.B (d s : ℕ) : ℕ :=\n  d * (s / d) ^ 2 + (2 * (s / d) + 1) * (s % d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t=\\frac{p(n-1)}{1-p},\\qquad \\lambda=1+t,\\qquad\nd=m-2,\\qquad s_*=\\min\\{n,d\\lceil t/2\\rceil\\}.",
+      "id": "rescaled-scores",
+      "lean_fragment": "let t := p * ((n : ℝ) - 1) / (1 - p)\n    let lam := 1 + t\n    let d := m - 2\n    let s := min n (d * ⌈t / 2⌉₊)\n    let score₁ := lam * (n : ℝ) - (BolducJenningsColoring.B m n : ℝ)\n    let score₂ := lam * (s : ℝ) - (BolducJenningsColoring.B d s : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the greatest winning probability over all classical strategies equal to\n\\[\n1-p+\\frac{1-p}{n(n-1)}\n\\max\\!\\left\\{\\lambda n-B_m(n),\\ \\lambda s_*-B_d(s_*)\\right\\}.\n\\]",
+      "id": "attained-classical-maximum",
+      "lean_fragment": "IsGreatest (Set.range (BolducJenningsColoring.mixedWin (n := n) (m := m) p))\n      (1 - p + (1 - p) / ((n : ℝ) * ((n : ℝ) - 1)) * max score₁ score₂)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fbf0b315335aa129457f9af6ef1d71184667483e",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition specifies an explicit two-score formula for every 2 ≤ m < n and 0 < p < 2/(m+2). Its greatest-element condition records attainment and a bound over all classical mixtures. The fixed TrureTuring result proves this proposition in its first conjunct.",
+      "credit": "Will Bolduc and Michael Jennings define the game, give the synchronous classical value in Theorem 3.2.2, give a sufficient high-diagonal regime in Theorem 3.3.3 and give a finite search in §3.4. They ask for a low-weight closed form in §5.1. TrureTuring contributors give the formula and its sharpness proof.",
+      "motivation": "Section 3.4 reduces the low-diagonal classical optimization to a finite candidate search. A closed form gives the exact classical value and a sharp benchmark for comparisons with quantum strategies.",
+      "statement": "Let \\(n,m\\in\\mathbb N\\) with \\(2\\le m<n\\), and let \\(p\\in\\mathbb R\\) with \\(0<p<2/(m+2)\\). Alice and Bob receive vertices \\(x,y\\) of \\(K_n\\), respectively, and each outputs one of \\(m\\) colors using only their own input and allowed randomness. The referee samples each ordered pair \\((x,x)\\) with probability \\(p/n\\) and each ordered pair \\((x,y)\\) with \\(x\\ne y\\) with probability \\((1-p)/(n(n-1))\\). The players win exactly when their outputs are equal if and only if their inputs are equal.\n\nSet\n\\[\nt=\\frac{p(n-1)}{1-p},\\qquad \\lambda=1+t,\\qquad\nd=m-2,\\qquad s_*=\\min\\{n,d\\lceil t/2\\rceil\\}.\n\\]\nFor \\(k>0\\) and \\(u\\ge0\\) integral, write \\(q=\\lfloor u/k\\rfloor\\) and \\(r=u\\bmod k\\), and set \\(B_k(u)=kq^2+(2q+1)r\\). Set \\(B_0(0)=0\\), which covers the case \\(m=2\\) since \\(s_*=0\\) then.\n\nIs the greatest winning probability over all classical strategies equal to\n\\[\n1-p+\\frac{1-p}{n(n-1)}\n\\max\\!\\left\\{\\lambda n-B_m(n),\\ \\lambda s_*-B_d(s_*)\\right\\}.\n\\]",
+      "title": "The classical value of complete-graph coloring at low diagonal weight (Bolduc–Jennings, §5.1)"
+    },
+    "zh": {
+      "contribution": "形式化命题对每组满足 2 ≤ m < n 和 0 < p < 2/(m+2) 的参数给出由两个分数构成的显式公式，并断言其可达且上界所有经典混合策略。固定的 TrureTuring 定理以第一合取项证明该命题。",
+      "credit": "Will Bolduc 和 Michael Jennings 定义博弈，在定理 3.2.2 给出同步经典值，在定理 3.3.3 给出高对角权重时的经典值，在第 3.4 节给出有限搜索，并在第 5.1 节提出低对角权重下的闭式问题。TrureTuring 贡献者给出闭式及可达性证明。",
+      "motivation": "论文第 3.4 节把低对角权重时的经典优化化为有限候选搜索。闭式公式给出精确的经典胜率，为比较量子策略提供基准。",
+      "statement": "设 \\(n,m\\in\\mathbb N\\)，\\(2\\le m<n\\)，且实数 \\(p\\) 满足 \\(0<p<2/(m+2)\\)。Alice 和 Bob 分别收到完全图 \\(K_n\\) 的顶点 \\(x,y\\)，各自依据自己的输入和可用的随机性，从 \\(m\\) 种颜色中选出一种作为输出。裁判抽取每个有序输入对 \\((x,x)\\) 的概率为 \\(p/n\\)，抽取每个满足 \\(x\\ne y\\) 的有序输入对 \\((x,y)\\) 的概率为 \\((1-p)/(n(n-1))\\)。两人获胜当且仅当「输出相同」与「输入相同」等价。\n\n令\n\\[\nt=\\frac{p(n-1)}{1-p},\\qquad \\lambda=1+t,\\qquad\nd=m-2,\\qquad s_*=\\min\\{n,d\\lceil t/2\\rceil\\}.\n\\]\n对正整数 \\(k\\) 和非负整数 \\(u\\)，记 \\(q=\\lfloor u/k\\rfloor\\)、\\(r=u\\bmod k\\)，令 \\(B_k(u)=kq^2+(2q+1)r\\)。约定 \\(B_0(0)=0\\)，适用于 \\(m=2\\) 时 \\(s_*=0\\) 的情形。\n\n在全部经典策略中，最大获胜概率是否等于\n\\[\n1-p+\\frac{1-p}{n(n-1)}\n\\max\\!\\left\\{\\lambda n-B_m(n),\\ \\lambda s_*-B_d(s_*)\\right\\}.\n\\]",
+      "title": "低对角权重下完全图着色博弈的经典值（Bolduc–Jennings，第 5.1 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-134441-0BF3-BolducJenningsClassicalValue",
+  "review_scope": {
+    "boundary_cases": "The target includes the two-color case with an empty block, a divisible count with zero remainder, the cap s ≤ n, and equality of the two scores. Section 1.2 treats p = 0 separately. Theorem 3.3.3 covers the upper endpoint 2/(m+2).",
+    "correspondence": {
+      "conclusion": "For every such triple, the displayed affine transform of the larger of the two explicit scores belongs to the range of mixed winning probabilities and is an upper bound for all of it.",
+      "correspondence": "The law and the biconditional winning event agree with §1.2, and the local table product and simplex agree with §§2.2–3. The frozen formula supplies the specific closed-form answer. IsGreatest captures both parts of its sharpness claim.",
+      "definitions": "The input alphabet is Fin n and the output alphabet is Fin m. The referee distribution is on ordered input pairs. Two local tables give the outputs, and an input-independent real simplex distribution implements their joint random choice.",
+      "hypotheses": "Every pair of natural sizes satisfies 2 ≤ m < n and the real diagonal mass satisfies the strict bounds 0 < p < 2/(m+2). These imply n ≥ 3 and 0 < p < 1.",
+      "reviewer": "site-review-iIf1Md-DUhUPsEi_a4IJufWFqMythiiE40d2Op0DTjo",
+      "scope": "The registered clause asks for the full classical value in the low-diagonal interval. The neighboring quantum optimization, synchronization threshold, entanglement and measurement questions have distinct coordinates in the paper.",
+      "source_statement": "In arXiv:2611.19002v1, printed page 28, §5.1 first sentence, the classical clause asks for a closed form for the classical optimum when p < 2/(m+2). Section 1.2 supplies the other domain and game conditions."
+    },
+    "dependencies": "The paper supplies the definitions in §§1.2, 2.1, 2.2 and 3, the balanced square identity in Lemma 3.1.4, and the classical candidate search in §3.4. TrureTuring supplies the formula and its Lean proof in BolducJenningsClassicalValue.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "The sizes, table alphabets, quotient and remainder are natural-valued. Weights, winning probabilities, the affine rescaling and the comparison of both scores are real-valued. The domain contains all pairs of local tables and all shared mixtures over them.",
+    "nonvacuity": "For any 2 ≤ m < n, p = 1/(m+2) is in the domain. A pair of constant local maps yields a Dirac simplex point. The greatest-element claim then includes attainment as well as the universal upper bound.",
+    "preparer": "site-publication-fbf0b315335aa129457f9af6ef1d71184667483e",
+    "reviewer": "site-review-iIf1Md-DUhUPsEi_a4IJufWFqMythiiE40d2Op0DTjo",
+    "source_sha256": "d10ebf6ea7570dcb52c81d5a7d47c7d672cb315ec18034d688a3bbad47632278",
+    "target_digest": "e02afa3c708b524df02639d7dac24acb144cb38bc47f0a36cce7c2e85ef311ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Will Bolduc",
+      "Michael Jennings"
+    ],
+    "locator": "arXiv:2611.19002v1, §5.1, first sentence, classical closed-form clause (printed p. 28).",
+    "path": "README.md",
+    "prior_credit": "Bolduc and Jennings compute the classical synchronous value in Theorem 3.2.2, establish its classical optimality for the high-diagonal range in Theorem 3.3.3, and give a finite search for smaller weights in §3.4. The TrureTuring contributors supply the closed form and its attainment proof in BolducJenningsClassicalValue.result.",
+    "revision": "fbf0b315335aa129457f9af6ef1d71184667483e",
+    "sha256": "d10ebf6ea7570dcb52c81d5a7d47c7d672cb315ec18034d688a3bbad47632278"
+  },
+  "source_digest": "d10ebf6ea7570dcb52c81d5a7d47c7d672cb315ec18034d688a3bbad47632278",
+  "sources": {
+    "README.md": {
+      "sha256": "d10ebf6ea7570dcb52c81d5a7d47c7d672cb315ec18034d688a3bbad47632278"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.Fintype.Fin\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Sigma\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Geometry.Convex.ConvexSpace.Defs\n\nopen scoped BigOperators\n\n/-- The two deterministic local response tables. -/\nabbrev BolducJenningsColoring.Strategy (n m : ℕ) := (Fin n → Fin m) × (Fin n → Fin m)\n\n/-- The referee samples an ordered pair with total diagonal probability p. -/\nnoncomputable def BolducJenningsColoring.inputWeight {n : ℕ}\n    (p : ℝ) (xy : Fin n × Fin n) : ℝ :=\n  if xy.1 = xy.2 then p / (n : ℝ) else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1))\n\n/-- The deterministic winning probability sums the weights of the winning pairs. -/\nnoncomputable def BolducJenningsColoring.detWin {n m : ℕ}\n    (p : ℝ) (σ : BolducJenningsColoring.Strategy n m) : ℝ :=\n  ∑ xy : Fin n × Fin n,\n    if (xy.1 = xy.2 ↔ σ.1 xy.1 = σ.2 xy.2) then\n      BolducJenningsColoring.inputWeight p xy\n    else 0\n\n/-- The response tables are sampled independently of the referee's input. -/\nnoncomputable def BolducJenningsColoring.mixedWin {n m : ℕ} (p : ℝ)\n    (w : Convexity.StdSimplex ℝ (BolducJenningsColoring.Strategy n m)) : ℝ :=\n  ∑ σ, w.weights σ * BolducJenningsColoring.detWin p σ\n\n/-- The balanced sum of squares for s inputs and d colors, including the empty case. -/\ndef BolducJenningsColoring.B (d s : ℕ) : ℕ :=\n  d * (s / d) ^ 2 + (2 * (s / d) + 1) * (s % d)\n\n/-- The closed form for the greatest classical winning probability in §5.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (p : ℝ), 2 ≤ m → m < n → 0 < p → p < (2 : ℝ) / ((m : ℝ) + 2) →\n    let t := p * ((n : ℝ) - 1) / (1 - p)\n    let lam := 1 + t\n    let d := m - 2\n    let s := min n (d * ⌈t / 2⌉₊)\n    let score₁ := lam * (n : ℝ) - (BolducJenningsColoring.B m n : ℝ)\n    let score₂ := lam * (s : ℝ) - (BolducJenningsColoring.B d s : ℝ)\n    IsGreatest (Set.range (BolducJenningsColoring.mixedWin (n := n) (m := m) p))\n      (1 - p + (1 - p) / ((n : ℝ) * ((n : ℝ) - 1)) * max score₁ score₂)",
+    "state": "preparing",
+    "target_digest": "e02afa3c708b524df02639d7dac24acb144cb38bc47f0a36cce7c2e85ef311ea"
+  },
+  "target_id": "proposition"
+}
