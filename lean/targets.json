@@ -24,6 +24,30 @@
           "value": "两个显式分数取代了第 3.4 节的有限搜索，并给出与量子策略比较时所需的精确经典基准。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes the two-color case with an empty block, a divisible count with zero remainder, the cap s ≤ n, and equality of the two scores. Section 1.2 treats p = 0 separately. Theorem 3.3.3 covers the upper endpoint 2/(m+2).",
+        "correspondence": {
+          "conclusion": "For every such triple, the displayed affine transform of the larger of the two explicit scores belongs to the range of mixed winning probabilities and is an upper bound for all of it.",
+          "correspondence": "The law and the biconditional winning event agree with §1.2, and the local table product and simplex agree with §§2.2–3. The frozen formula supplies the specific closed-form answer. IsGreatest captures both parts of its sharpness claim.",
+          "definitions": "The input alphabet is Fin n and the output alphabet is Fin m. The referee distribution is on ordered input pairs. Two local tables give the outputs, and an input-independent real simplex distribution implements their joint random choice.",
+          "hypotheses": "Every pair of natural sizes satisfies 2 ≤ m < n and the real diagonal mass satisfies the strict bounds 0 < p < 2/(m+2). These imply n ≥ 3 and 0 < p < 1.",
+          "reviewer": "site-review-iIf1Md-DUhUPsEi_a4IJufWFqMythiiE40d2Op0DTjo",
+          "scope": "The registered clause asks for the full classical value in the low-diagonal interval. The neighboring quantum optimization, synchronization threshold, entanglement and measurement questions have distinct coordinates in the paper.",
+          "source_statement": "In arXiv:2611.19002v1, printed page 28, §5.1 first sentence, the classical clause asks for a closed form for the classical optimum when p < 2/(m+2). Section 1.2 supplies the other domain and game conditions."
+        },
+        "dependencies": "The paper supplies the definitions in §§1.2, 2.1, 2.2 and 3, the balanced square identity in Lemma 3.1.4, and the classical candidate search in §3.4. TrureTuring supplies the formula and its Lean proof in BolducJenningsClassicalValue.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The sizes, table alphabets, quotient and remainder are natural-valued. Weights, winning probabilities, the affine rescaling and the comparison of both scores are real-valued. The domain contains all pairs of local tables and all shared mixtures over them.",
+        "evidence": {
+          "audit_sha256": "3d990697b17f7e60fc3cc4fefb2202754d8bc54eeb1b022d943663eecf162d44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb41b8fc0f8846e21646a9fd8a6429fd49449f5464dc246b30b9f942b52f33fe"
+        },
+        "nonvacuity": "For any 2 ≤ m < n, p = 1/(m+2) is in the domain. A pair of constant local maps yields a Dirac simplex point. The greatest-element claim then includes attainment as well as the universal upper bound.",
+        "preparer": "site-publication-fbf0b315335aa129457f9af6ef1d71184667483e",
+        "reviewer": "site-review-iIf1Md-DUhUPsEi_a4IJufWFqMythiiE40d2Op0DTjo",
+        "source_sha256": "d10ebf6ea7570dcb52c81d5a7d47c7d672cb315ec18034d688a3bbad47632278",
+        "target_digest": "e02afa3c708b524df02639d7dac24acb144cb38bc47f0a36cce7c2e85ef311ea"
+      },
       "source": {
         "authors": [
           "Will Bolduc",
@@ -35,7 +59,7 @@
         "revision": "fbf0b315335aa129457f9af6ef1d71184667483e",
         "sha256": "d10ebf6ea7570dcb52c81d5a7d47c7d672cb315ec18034d688a3bbad47632278"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e02afa3c708b524df02639d7dac24acb144cb38bc47f0a36cce7c2e85ef311ea"
     }
   }

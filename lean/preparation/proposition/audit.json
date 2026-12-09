@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case m = 2 is included. Section 1.2 treats p = 0 directly, and Theorem 3.3.3 covers equality at 2/(m+2). The frozen interval is open.",
+      "clause": "parameter-range",
+      "conclusion": "The displayed value must be attained and maximal for every triple that satisfies all four hypotheses.",
+      "definitions": "The casts of m and n into the reals distinguish real probabilities from natural cardinalities. The strict upper bound is real division.",
+      "dependencies": "Section 1.2 supplies the size restrictions and positive probability range. The classical clause of §5.1 supplies the stricter upper bound.",
+      "hypotheses": "The four separate implications reproduce 2 ≤ m, m < n, 0 < p, and p < 2/(m+2). Together they imply n ≥ 3 and p < 1.",
+      "nonvacuity": "For n = 3, m = 2, and p = 1/4 the four hypotheses hold, and for every admissible n and m the interval has positive length.",
+      "quantifiers": "The statement ranges over every natural vertex count n, every natural color count m, and every real value of the diagonal mass p.",
+      "scope_and_credit": "Bolduc and Jennings pose the classical value question in §5.1 for this interval. The quantum clause uses its own parameter-dependent bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For all admissible inputs n(n−1) is positive. The degenerate n = 1 convention of the paper lies outside the given size range.",
+      "clause": "ordered-input-law",
+      "conclusion": "The two parts have total masses p and 1−p respectively. Their sum is one, so the indicator sum uses a probability law.",
+      "definitions": "The if expression separates the n equal-input pairs from the n(n−1) unequal-input pairs. Both divisions take place in the reals.",
+      "dependencies": "The sampling rule appears in §1.2. Section 2.1 uses the same weights in the win probability and sums distinct input pairs in both orders.",
+      "hypotheses": "The domain hypotheses imply n ≥ 3 and 0 < p < 1, so each denominator is positive and each branch gives a positive weight.",
+      "nonvacuity": "At n = 3 and p = 1/4 the three diagonal weights are 1/12 apiece and the six unequal-input weights are 1/8 apiece.",
+      "quantifiers": "The law assigns a weight to every ordered pair of vertices. The game samples from the full product of the two input sets.",
+      "scope_and_credit": "The sampling law is part of the game defined by Bolduc and Jennings. The formal closed form uses the total diagonal mass p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even when m = 2 the constant-zero and constant-one maps are legal and can be paired in either order. Synchronous pairs remain legal as well.",
+      "clause": "local-response-tables",
+      "conclusion": "The table product implements every deterministic strategy of §3, including identical tables and pairs that disagree on some equal inputs.",
+      "definitions": "Fin n and Fin m implement the paper’s zero-based sets of inputs and outputs. Table application uses Alice’s input for the first table and Bob’s for the second.",
+      "dependencies": "The model comes from §§1.1–1.2 and the opening of §3. It uses total functions on finite sets and requires no communication after input.",
+      "hypotheses": "Each player has access to their own input. The two tables may be chosen jointly before the referee samples the inputs.",
+      "nonvacuity": "For every admissible n and m, a pair of constant-zero maps is a valid deterministic strategy, so the table space is inhabited.",
+      "quantifiers": "The product of function spaces contains every choice of Alice’s response table and every choice of Bob’s response table.",
+      "scope_and_credit": "These local deterministic strategies are the classical strategies of the paper. The quantum strategy class of §4 has a separate model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For identical constant tables the win set is exactly the diagonal. For different constant tables it is exactly the off-diagonal.",
+      "clause": "winning-event",
+      "conclusion": "The sum retains the input weight exactly on wins and adds zero on each loss, yielding the deterministic winning probability.",
+      "definitions": "The two equalities are linked by a biconditional. Thus equal inputs require equal outputs and unequal inputs require unequal outputs to win.",
+      "dependencies": "Sections 1.2, 2.1 and 3.1 define the winning condition and compute its probability using the distribution over ordered input pairs.",
+      "hypotheses": "The values σ.1 xy.1 and σ.2 xy.2 use only the players’ respective inputs. The referee’s weights depend only on the inputs and p.",
+      "nonvacuity": "The two distinct constant-output maps exist for m ≥ 2. Pairing them attains 1−p, and pairing the same constant map attains p.",
+      "quantifiers": "For each deterministic table pair the winning predicate is evaluated at each ordered input pair in the finite sum.",
+      "scope_and_credit": "The biconditional is the paper’s winning predicate on the complete graph. Its treatment of diagonal inputs is part of the low-weight question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The simplex includes Dirac distributions, as well as mixtures with zero weights or support on both synchronous and nonsynchronous pairs.",
+      "clause": "classical-mixtures",
+      "conclusion": "Taking the weighted sum gives the win probability by total probability. A weighted average is bounded by the largest deterministic winning probability.",
+      "definitions": "Fixing the players’ shared and private random tapes gives a pair of tables. Its pushforward is a simplex point, and shared sampling realizes any such point.",
+      "dependencies": "Section 2.2 defines mixed strategies as probability distributions over pure strategies and their values as convex combinations. Section 3 gives the pure classical domain.",
+      "hypotheses": "The referee’s inputs are independent of the random choices that select the table pair. The weights are nonnegative and sum to one.",
+      "nonvacuity": "Every constant table pair supplies a Dirac point. In particular, the set of mixed winning probabilities is inhabited for each admissible triple.",
+      "quantifiers": "The range in the target takes every real simplex point on deterministic pairs, allowing arbitrary correlation between the two sampled tables.",
+      "scope_and_credit": "The simplex formalizes the full classical strategy class of Bolduc and Jennings, with shared randomness available before the referee’s draw.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 2 we have d = s = 0 and Lean’s natural division and remainder give B 0 0 = 0. For a total divisible by its positive bin count the remainder vanishes.",
+      "clause": "balanced-square-term",
+      "conclusion": "Both displayed score terms use the square sum of the corresponding balanced counts, with the second score defined even for an empty block.",
+      "definitions": "For a positive bin count k, natural division and remainder give q and r. The balanced square sum (k−r)q²+r(q+1)² expands to the Lean expression.",
+      "dependencies": "Lemmas 3.1.3–3.1.4 supply the balancing identity, and §3.4 applies it to residual color counts. The zero-bin case follows from the proposed block size.",
+      "hypotheses": "The first bin count is m ≥ 2. If the second bin count d is zero, the definition of s forces a zero total.",
+      "nonvacuity": "For a positive k write u = kq + r, and use r bins of size q+1 and k−r of size q. For (0,0) the empty list gives the feasible distribution of sizes.",
+      "quantifiers": "The arithmetic helper takes a natural number of bins and a natural total, and the two score expressions use exactly the feasible pairs (m,n) and (d,s).",
+      "scope_and_credit": "Bolduc and Jennings provide the balanced square minimum for the classical count argument. TrureTuring supplies the two-score formula using that arithmetic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes d = 0 and caps the block by n. If t/2 is integral the chosen size remains the one in the frozen formula, and the maximum permits tied scores.",
+      "clause": "rescaled-scores",
+      "conclusion": "The first score uses n synchronous inputs balanced across m colors. The second uses the capped common block with d colors, with two distinct reserved colors available for remaining inputs.",
+      "definitions": "The paper’s coefficient of ξ in the rescaled score is λ = 1+t. Here d reserves two colors, and the natural ceiling equals the integer ceiling of the positive real t/2.",
+      "dependencies": "The affine rescaling comes from §2.1 and the residual-color model comes from §3.4. The precise two candidate scores are given by the fixed TrureTuring result.",
+      "hypotheses": "The inequalities imply 1−p > 0, n−1 > 0, and m ≥ 2. Thus real rescaling is defined and natural subtraction for d agrees with m−2.",
+      "nonvacuity": "For m = 2 the second block is empty and two different reserved colors are available. For d > 0, a block of size s ≤ n can be balanced among the d common colors.",
+      "quantifiers": "For each permitted triple the let expressions compute the two real scores. The common-block size is determined by the parameters.",
+      "scope_and_credit": "The authors pose the task of finding a closed form. The common-block size and the asserted reduction to two scores belong to TrureTuring’s answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie between the scores still gives a single maximum value. The empty common block at m = 2 gives score zero and is included in the comparison.",
+      "clause": "attained-classical-maximum",
+      "conclusion": "The positive proposition asserts the displayed number is reached and bounds all classical win probabilities. Hence it gives an exact closed form for the classical value.",
+      "definitions": "IsGreatest on the range conjoins membership with being an upper bound on that range. The target uses the same affine transformation of the larger score as the frozen display.",
+      "dependencies": "Sections 1.1, 2.1 and 2.2 give the value and mixture interpretation. The fixed result’s first conjunct states the attained maximum, with the two score witnesses in its second conjunct.",
+      "hypotheses": "The affine multiplier (1−p)/(n(n−1)) is positive in the strict parameter range, so ordering by score agrees with ordering by winning probability.",
+      "nonvacuity": "The simplex contains the Dirac point of any deterministic pair, and there are finitely many such pairs. The fixed result supplies witnesses for both scores.",
+      "quantifiers": "At every admissible triple the upper bound ranges over every simplex point, and the membership condition requires a simplex point attaining the displayed value.",
+      "scope_and_credit": "The classical closed-form clause of §5.1 is the question attributed to Bolduc and Jennings. The displayed formula and sharpness proof are credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb41b8fc0f8846e21646a9fd8a6429fd49449f5464dc246b30b9f942b52f33fe",
+  "repository": "lean4human/L4H-20261209-134441-0BF3-BolducJenningsClassicalValue",
+  "reviewer_operation": "site-review-iIf1Md-DUhUPsEi_a4IJufWFqMythiiE40d2Op0DTjo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I reviewed the classical clause of §5.1 and its prerequisites in §§1.2, 2.1, 2.2 and 3 against the frozen README and Target.lean. The frozen proposition preserves the independent size and weight hypotheses, both orders of the sampled input pairs, the local deterministic win event and the full class of classical mixtures. Its two-score expression supplies a concrete answer to the requested closed form, and IsGreatest gives both attainment and the universal upper bound. The paper gives the synchronous value, a sufficient high-weight regime and a finite candidate search. The closed form and its attainment on this interval are credited to the fixed TrureTuring declaration.",
+  "source_digest": "d10ebf6ea7570dcb52c81d5a7d47c7d672cb315ec18034d688a3bbad47632278",
+  "target_id": "proposition"
+}
